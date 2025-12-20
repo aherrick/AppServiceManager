@@ -124,6 +124,17 @@ try
                             Name = "APPLICATIONINSIGHTS_CONNECTION_STRING",
                             Value = appInsights.ConnectionString,
                         },
+                        // Enable Application Insights auto-instrumentation (codeless attach)
+                        new()
+                        {
+                            Name = "ApplicationInsightsAgent_EXTENSION_VERSION",
+                            Value = "~3",
+                        },
+                        new()
+                        {
+                            Name = "XDT_MicrosoftApplicationInsights_Mode",
+                            Value = "Recommended",
+                        },
                     }
                         .Concat(
                             CustomAppSettings.Select(kvp => new NameValuePairArgs
